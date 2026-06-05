@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: stack-underflow
+    runtime: java
+    buildCommand: ./mvnw package -DskipTests
+    startCommand: java -jar target/stack-underflow-0.1.0.jar
+    healthCheckPath: /api/cards?category=all
+    envVars:
+      - key: JAVA_HOME
+        value: /usr/local/java

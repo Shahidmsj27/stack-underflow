@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack Underflow - Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-lg w-full">
+            <div class="flex justify-between items-center mb-4">
+            <a th:href="@{/quiz/select}" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">
+                &larr; Categories
+            </a>
+            <div class="text-gray-400 text-sm">
+                <span th:text="${index}">1</span>/<span th:text="${total}">10</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span th:if="${streak > 1}" class="text-orange-400 text-sm font-semibold" th:text="'🔥 ' + ${streak}">🔥 0</span>
+                <div class="bg-indigo-600 text-white text-sm font-semibold px-3 py-1 rounded-full">
+                    <span th:text="${score}">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 rounded-2xl shadow-2xl border border-gray-800 p-8 mb-4">
+            <h2 class="text-xl text-white font-semibold mb-6 leading-relaxed" th:text="${question.question()}">
+                Question text here
+            </h2>
+
+            <form th:action="@{/quiz/answer}" method="post" class="space-y-3">
+                <input type="hidden" name="choice" id="choiceInput" value="">
+                <div th:each="choice, iter : ${question.choices()}" class="w-full">
+                    <button type="button"
+                            th:onclick="'selectChoice(this, ' + ${iter.index} + ')'"
+                            class="w-full text-left bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 font-medium py-4 px-5 rounded-xl transition-colors duration-150 cursor-pointer"
+                            th:text="${choice}">
+                        Choice text
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="text-center text-gray-600 text-xs">
+            Select an answer above
+        </div>
+    </div>
+
+    <script>
+        let selectedIndex = -1;
+
+        function selectChoice(btn, index) {
+            document.querySelectorAll('button[onclick]').forEach(b => {
+                b.classList.remove('bg-indigo-600', 'border-indigo-500', 'text-white');
+                b.classList.add('bg-gray-800', 'border-gray-700', 'text-gray-200');
+            });
+            btn.classList.remove('bg-gray-800', 'border-gray-700', 'text-gray-200');
+            btn.classList.add('bg-indigo-600', 'border-indigo-500', 'text-white');
+            selectedIndex = index;
+            document.getElementById('choiceInput').value = index;
+            setTimeout(() => btn.closest('form').submit(), 300);
+        }
+    </script>
+</body>
+</html>
