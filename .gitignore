@@ -1,0 +1,13 @@
+target/
+*.class
+*.jar
+*.war
+.idea/
+*.iml
+.DS_Store
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
